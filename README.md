@@ -80,31 +80,84 @@ Because this project focuses on the main table plus a few aggregated features, w
 
 ```text
 .
-├── data/          # Kaggle data, see data/README.md
-├── notebooks/     # EDA and experiment notebooks
-├── src/           # Shared preprocessing, feature engineering, and evaluation code
-├── reports/       # Figures and the final report
-├── requirements.txt       # shared
-└── requirements-mlp.txt   # shared + PyTorch
+├── data/                      # Kaggle data, see data/README.md
+├── notebooks/
+│   ├── data_preparation/      # 00_eda … 03_cleaning_extended (shared)
+│   ├── logreg/                # logistic regression
+│   ├── gbdt/                  # gradient-boosted trees
+│   └── mlp/                   # multi-layer perceptron
+├── src/
+│   ├── enums.py               # Dataset (base, extended), Model (logreg, gbdt, mlp)
+│   ├── data.py                # load data, train/test split, CV folds
+│   ├── evaluation.py          # metrics, thresholds, runtime, mean ± sd over folds
+│   ├── plots.py               # ROC curve, PR curve, confusion matrix
+│   └── tracking.py            # W&B runs with the shared naming
+├── reports/figures/           # shared figures; one folder per model
+├── requirements.txt           # shared
+└── requirements-mlp.txt       # shared + PyTorch
 ```
 
 ## Getting started
 
+**1. Environment**
+
 ```bash
 git clone https://github.com/alexschnabl/AI-ML-26W.git
 cd AI-ML-26W
-python3.12 -m venv .venv          # Windows: py -3.12 -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
+python3.12 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-MLP (PyTorch):
+**2. Logins** (once per computer; W&B API key from [wandb.ai/authorize](https://wandb.ai/authorize))
 
 ```bash
-pip install -r requirements-mlp.txt   # CUDA 13.0 build, NVIDIA driver >= 580
+kaggle auth login
 ```
 
-Then download the data: [`data/README.md`](data/README.md).
+```bash
+wandb login
+```
+
+**3. Data**
+
+Accept the [competition rules](https://www.kaggle.com/competitions/home-credit-default-risk/rules), then:
+
+```bash
+kaggle competitions download -c home-credit-default-risk -p data/raw
+```
+
+**4. Processed data**
+
+Run these notebooks top to bottom:
+
+1. `notebooks/data_preparation/01_cleaning.ipynb`: base data (86 features) and `split.csv`
+2. `notebooks/data_preparation/03_cleaning_extended.ipynb`: extended data (457 features)
+
+## Using the data in a model notebook
+
+```python
+import sys; sys.path.insert(0, "../..")
+from src.enums import Dataset, Model
+from src.data import load, features_and_target, cv_folds
+from src.evaluation import evaluate, cv_summary, cost_threshold, rejection_rate_threshold, timer
+from src import plots
+from src.tracking import init_run
+
+train, test = load(Dataset.BASE)
+X_train, y_train = features_and_target(train)
+run = init_run(Model.MLP, Dataset.BASE, "baseline")
+```
+
+## Conventions
+
+- Each model folder has one owner. Shared files (`src/`, `notebooks/data_preparation/`, requirements) change only after telling the others.
+- `split.csv` defines `train` and `test`; never split again.
+- Tuning only with `cv_folds()` inside `train`; `test` is used once, at the end.
+- Everything fitted on data (imputation, scaling, encoding) sits in the model pipeline and is fitted on training folds only.
+- Metrics and thresholds come from `src/evaluation.py`, ROC/PR curves and confusion matrices from `src/plots.py`.
+- Figures: `plots.save(fig, Model.<MODEL>, "<name>")` → `reports/figures/<model>/<name>.png`.
+- W&B: team `aau-ai-ml-26w`, project `home-credit-default`. Start every run with `init_run(model, dataset, what)` from `src/tracking.py`: name `<model>-<dataset>-<what>` (e.g. `mlp-base-baseline`), tags for model and dataset.
 
 ## Course
 
