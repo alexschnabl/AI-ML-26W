@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="560" viewBox="0 0 680 560" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>How the Home Credit tables join to the main table</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="680" height="560" rx="8" fill="#FFFFFF"/>
+
+  <g>
+    <rect x="225" y="30" width="230" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.75"/>
+    <text x="340" y="50" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#3C3489">application_train / test</text>
+    <text x="340" y="68" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#534AB7">1 row per client</text>
+  </g>
+  <g>
+    <rect x="40" y="180" width="200" height="56" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.75"/>
+    <text x="140" y="200" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#712B13">bureau</text>
+    <text x="140" y="218" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#993C1D">loans elsewhere</text>
+  </g>
+  <g>
+    <rect x="390" y="180" width="230" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.75"/>
+    <text x="505" y="200" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#085041">previous_application</text>
+    <text x="505" y="218" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#0F6E56">earlier applications</text>
+  </g>
+  <g>
+    <rect x="40" y="290" width="200" height="56" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.75"/>
+    <text x="140" y="310" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#712B13">bureau_balance</text>
+    <text x="140" y="328" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#993C1D">monthly status</text>
+  </g>
+  <g>
+    <rect x="430" y="290" width="210" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.75"/>
+    <text x="535" y="310" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#085041">POS_CASH_balance</text>
+    <text x="535" y="328" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#0F6E56">monthly status</text>
+  </g>
+  <g>
+    <rect x="430" y="366" width="210" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.75"/>
+    <text x="535" y="386" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#085041">credit_card_balance</text>
+    <text x="535" y="404" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#0F6E56">monthly status</text>
+  </g>
+  <g>
+    <rect x="430" y="442" width="210" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.75"/>
+    <text x="535" y="462" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#085041">installments_payments</text>
+    <text x="535" y="480" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#0F6E56">due vs. paid</text>
+  </g>
+
+  <g fill="none" stroke="#5F5E5A" stroke-width="1.5">
+    <path d="M140 180 L140 133 L300 133 L300 88" marker-end="url(#arrow)"/>
+    <path d="M505 180 L505 133 L380 133 L380 88" marker-end="url(#arrow)"/>
+    <path d="M140 290 L140 238" marker-end="url(#arrow)"/>
+    <path d="M430 318 L400 318"/>
+    <path d="M430 394 L400 394"/>
+    <path d="M430 470 L400 470 L400 238" marker-end="url(#arrow)"/>
+  </g>
+  <g font-size="12" fill="#444441" dominant-baseline="central">
+    <text x="148" y="160">SK_ID_CURR</text>
+    <text x="513" y="160">SK_ID_CURR</text>
+    <text x="148" y="264">SK_ID_BUREAU</text>
+    <text x="392" y="264" text-anchor="end">SK_ID_PREV</text>
+  </g>
+
+  <rect x="40" y="526" width="12" height="12" rx="2" fill="#FAECE7" stroke="#993C1D" stroke-width="0.75"/>
+  <text x="58" y="532" dominant-baseline="central" font-size="12" fill="#444441">Other institutions (credit bureau)</text>
+  <rect x="300" y="526" width="12" height="12" rx="2" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.75"/>
+  <text x="318" y="532" dominant-baseline="central" font-size="12" fill="#444441">Home Credit's own history</text>
+</svg>
